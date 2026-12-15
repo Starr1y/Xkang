@@ -1,0 +1,17 @@
+node_modules/
+unpackage/
+dist/
+uploads/
+.hbuilderx/
+project.private.config.json
+.env
+.env.*
+*.env
+!**/.env.example
+*.log
+*.pem
+*.key
+*.pfx
+*.zip
+Thumbs.db
+.DS_Store

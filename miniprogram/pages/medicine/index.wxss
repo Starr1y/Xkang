@@ -1,0 +1,323 @@
+/* pages/medicine/index.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 设备状态 */
+.device-status {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.device-status.connected {
+  border-left: 8rpx solid #07c160;
+}
+
+.device-status.disconnected {
+  border-left: 8rpx solid #ff4d4f;
+}
+
+.status-icon {
+  margin-right: 20rpx;
+}
+
+.status-icon .iconfont {
+  font-size: 48rpx;
+}
+
+.status-info {
+  flex: 1;
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.device-name,
+.device-ip {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+}
+
+.action-btn {
+  background: #07c160;
+  color: #fff;
+  font-size: 28rpx;
+  padding: 12rpx 30rpx;
+  border-radius: 30rpx;
+  border: none;
+  margin-left: 10rpx;
+}
+
+.network-btn {
+  background: #1890ff;
+  margin-top: 10rpx;
+}
+
+.wechat-btn {
+  background: #52c41a;
+  margin-top: 10rpx;
+}
+
+.domain-btn {
+  background: #722ed1;
+  margin-top: 10rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  position: relative;
+  margin-bottom: 30rpx;
+}
+
+.search-input {
+  background: #fff;
+  padding: 20rpx 60rpx 20rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+}
+
+.search-bar .iconfont {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 药品列表 */
+.medicine-list {
+  height: calc(100vh - 300rpx);
+}
+
+.medicine-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.medicine-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.medicine-info {
+  flex: 1;
+}
+
+.medicine-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.medicine-spec {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.medicine-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.medicine-stock,
+.medicine-expiry {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.medicine-status {
+  margin-left: 20rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  background: #07c160;
+}
+
+.medicine-status.low-stock {
+  background: #ff4d4f;
+}
+
+.medicine-status .status-text {
+  font-size: 24rpx;
+  color: #fff;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  color: #ccc;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+
+.add-btn {
+  background: #07c160;
+  color: #fff;
+  font-size: 28rpx;
+  padding: 12rpx 30rpx;
+  border-radius: 30rpx;
+  border: none;
+}
+
+/* 添加按钮 */
+.add-button {
+  position: fixed;
+  right: 30rpx;
+  bottom: 30rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #07c160;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(7, 193, 96, 0.3);
+}
+
+.add-button .iconfont {
+  font-size: 48rpx;
+  color: #fff;
+}
+
+
+
+/* 药品详情弹窗 */
+.medicine-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+}
+
+.modal-content {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 30rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 1002;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  padding: 10rpx;
+}
+
+.detail-image {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.detail-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.detail-stock,
+.detail-expiry,
+.detail-usage,
+.detail-description,
+.detail-taking-date {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30rpx;
+  gap: 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+  border-radius: 8rpx;
+  text-align: center;
+}
+
+.modal-btn.edit {
+  background: #07c160;
+  color: #fff;
+}
+
+.modal-btn.delete {
+  background: #ff4d4f;
+  color: #fff;
+}

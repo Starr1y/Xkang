@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/medicine/index",
+    "pages/medicine/edit/index",
+    "pages/health/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "智能药箱",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/medicine/index",
+        "text": "药箱",
+        "iconPath": "static/tabbar/medicine.png",
+        "selectedIconPath": "static/tabbar/selected.png"
+      },
+      {
+        "pagePath": "pages/health/index",
+        "text": "健康",
+        "iconPath": "static/tabbar/health.png",
+        "selectedIconPath": "static/tabbar/selected.png"
+      },
+      {
+        "pagePath": "pages/settings/index",
+        "text": "设置",
+        "iconPath": "static/tabbar/settings.png",
+        "selectedIconPath": "static/tabbar/selected.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

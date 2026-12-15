@@ -1,0 +1,93 @@
+<!--pages/medicine/edit/index.wxml-->
+<view class="container">
+  <form bindsubmit="saveMedicine">
+    <!-- 药品图片 -->
+    <view class="form-item">
+      <view class="image-upload" bindtap="chooseImage">
+        <image wx:if="{{image}}" class="medicine-image" src="{{image}}" mode="aspectFill"></image>
+        <view class="upload-text">点击上传药品图片</view>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="form-group">
+      <view class="form-item">
+        <text class="label">药品名称</text>
+        <input class="input" placeholder="请输入药品名称" data-field="name" bindinput="onInputChange" value="{{name}}" />
+      </view>
+
+      <view class="form-item">
+        <text class="label">数量</text>
+        <input class="input" type="number" placeholder="请输入数量" data-field="stock" bindinput="onInputChange" value="{{stock}}" />
+      </view>
+
+      <view class="form-item">
+        <text class="label">有效期至</text>
+        <picker mode="date" bindchange="bindExpiryDateChange">
+          <view class="picker">
+            {{expiryDate || '请选择有效期'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">用法用量</text>
+        <textarea class="textarea" placeholder="请输入用法用量" data-field="usageMethod" bindinput="onInputChange" value="{{usageMethod}}" maxlength="255"></textarea>
+      </view>
+
+      <view class="form-item">
+        <text class="label">药品说明</text>
+        <textarea class="textarea" placeholder="请输入药品说明（50字以内）" data-field="medicineDescription" bindinput="onInputChange" value="{{medicineDescription}}" maxlength="50"></textarea>
+      </view>
+
+      <view class="form-item">
+        <text class="label">服药时间</text>
+        <picker mode="selector" range="{{timeOptions}}" bindchange="onTimeChange">
+          <view class="picker">
+            {{timeOptions[timeIndex]}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">服药日期</text>
+        <view class="weekday-selector">
+          <view class="weekday-item {{selectedWeekdays[index] ? 'selected' : ''}}"
+                wx:for="{{weekdayOptions}}"
+                wx:key="index"
+                wx:for-index="index"
+                bindtap="toggleWeekday"
+                data-index="{{index}}">
+            {{item}}
+          </view>
+        </view>
+        <view class="weekday-tip" wx:if="{{selectedWeekdays.length === 0}}">
+          <text class="tip-text">请选择服药日期</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">药物格口</text>
+        <picker mode="selector" range="{{availableSlotOptions}}" bindchange="onSlotChange" wx:if="{{availableSlotOptions.length > 0}}">
+          <view class="picker available">
+            {{availableSlotOptions[slotIndex]}}
+          </view>
+        </picker>
+        <view class="picker disabled" wx:else>
+          无可用格口
+        </view>
+        <view class="slot-tip" wx:if="{{availableSlotOptions.length === 0}}">
+          <text class="tip-text">所有格口已被占用，无法添加新药品</text>
+        </view>
+        <view class="slot-tip" wx:elif="{{availableSlotOptions.length < slotOptions.length}}">
+          <text class="tip-text">可用格口: {{availableSlotOptions.join(', ')}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="form-actions">
+      <button class="save-btn" form-type="submit" disabled="{{availableSlotOptions.length === 0}}">保存</button>
+    </view>
+  </form>
+</view>

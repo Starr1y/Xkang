@@ -1,0 +1,42 @@
+<view class="container">
+  <!-- 本地数据状态 -->
+  <view class="section">
+    <view class="section-title">本地数据状态</view>
+    <view class="status-card {{serverStatus}}">
+      <view class="status-icon">
+        <text class="iconfont {{serverStatus === 'connected' ? 'icon-success' : serverStatus === 'checking' ? 'icon-loading' : 'icon-error'}}"></text>
+      </view>
+      <view class="status-info">
+        <text class="status-text">
+          {{serverStatus === 'connected' ? '本地数据可读取' : serverStatus === 'checking' ? '正在检测...' : '本地数据读取失败'}}
+        </text>
+        <text class="server-url" wx:if="{{serverInfo.url}}">数据来源 {{serverInfo.url}}</text>
+        <text class="response-time" wx:if="{{serverInfo.responseTime > 0}}">读取耗时 {{serverInfo.responseTime}}ms</text>
+        <text class="last-check" wx:if="{{serverInfo.lastCheck}}">最后检测 {{serverInfo.lastCheck}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 基本设置 -->
+  <view class="section">
+    <view class="section-title">基本设置</view>
+    <view class="settings-list">
+      <view class="settings-item">
+        <text class="item-label">自动连接</text>
+        <switch checked="{{settings.autoConnect}}" bindchange="toggleSetting" data-key="autoConnect" />
+      </view>
+      <view class="settings-item">
+        <text class="item-label">通知提醒</text>
+        <switch checked="{{settings.notificationEnabled}}" bindchange="toggleSetting" data-key="notificationEnabled" />
+      </view>
+      <view class="settings-item">
+        <text class="item-label">声音提醒</text>
+        <switch checked="{{settings.soundEnabled}}" bindchange="toggleSetting" data-key="soundEnabled" />
+      </view>
+      <view class="settings-item">
+        <text class="item-label">震动提醒</text>
+        <switch checked="{{settings.vibrationEnabled}}" bindchange="toggleSetting" data-key="vibrationEnabled" />
+      </view>
+    </view>
+  </view>
+</view>

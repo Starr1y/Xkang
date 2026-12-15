@@ -1,0 +1,245 @@
+.container {
+	padding: 30rpx;
+	background-color: #f8f9fa;
+	min-height: 100vh;
+}
+
+/* 设备状态样式 */
+.device-status {
+	margin-bottom: 30rpx;
+}
+
+.status-card {
+	background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+	border-radius: 20rpx;
+	padding: 30rpx;
+	display: flex;
+	align-items: center;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+	transition: all 0.3s ease;
+}
+
+.status-card.connected {
+	border-left: 8rpx solid #07c160;
+}
+
+.status-card.disconnected {
+	border-left: 8rpx solid #ff4d4f;
+}
+
+.status-icon {
+	margin-right: 20rpx;
+}
+
+.status-icon .iconfont {
+	font-size: 48rpx;
+}
+
+.status-info {
+	flex: 1;
+}
+
+.status-text {
+	font-size: 32rpx;
+	font-weight: 600;
+	display: block;
+	margin-bottom: 8rpx;
+	color: #2c3e50;
+}
+
+.device-name,
+.device-ip {
+	font-size: 24rpx;
+	color: #7f8c8d;
+	display: block;
+}
+
+.action-btn {
+	background: linear-gradient(135deg, #07c160 0%, #05a050 100%);
+	color: #fff;
+	font-size: 28rpx;
+	padding: 12rpx 30rpx;
+	border-radius: 30rpx;
+	border: none;
+	box-shadow: 0 4rpx 10rpx rgba(7, 193, 96, 0.2);
+	transition: all 0.3s ease;
+}
+
+.action-btn:active {
+	transform: scale(0.98);
+}
+
+/* 药品列表 */
+.medicine-list {
+	background: #fff;
+	border-radius: 20rpx;
+	padding: 20rpx;
+	margin-bottom: 30rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.list-title {
+	font-size: 32rpx;
+	font-weight: 600;
+	color: #2c3e50;
+	margin-bottom: 20rpx;
+	padding: 0 10rpx;
+	border-left: 6rpx solid #07c160;
+	padding-left: 20rpx;
+}
+
+.medicine-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20rpx;
+	border-bottom: 1rpx solid #ecf0f1;
+	transition: all 0.3s ease;
+}
+
+.medicine-item:last-child {
+	border-bottom: none;
+}
+
+.medicine-info {
+	flex: 1;
+}
+
+.medicine-name {
+	font-size: 32rpx;
+	color: #2c3e50;
+	display: block;
+	margin-bottom: 8rpx;
+	font-weight: 500;
+}
+
+.medicine-details {
+	display: flex;
+	align-items: center;
+	gap: 16rpx;
+}
+
+.medicine-stock {
+	font-size: 24rpx;
+	color: #7f8c8d;
+	display: block;
+	margin-bottom: 2rpx;
+	line-height: 1.2;
+}
+
+.medicine-actions {
+	display: flex;
+	gap: 20rpx;
+}
+
+.medicine-actions .action-btn {
+	font-size: 24rpx;
+	padding: 8rpx 20rpx;
+}
+
+.medicine-actions .take {
+	background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+}
+
+.medicine-actions .use {
+	background: linear-gradient(135deg, #07c160 0%, #05a050 100%);
+}
+
+/* 用药记录 */
+.record-list {
+	background: #fff;
+	border-radius: 20rpx;
+	padding: 20rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.record-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20rpx;
+	border-bottom: 1rpx solid #ecf0f1;
+	transition: all 0.3s ease;
+}
+
+.record-item:last-child {
+	border-bottom: none;
+}
+
+.record-info {
+	flex: 1;
+}
+
+.record-info .medicine-name {
+	font-size: 32rpx;
+	color: #2c3e50;
+	display: block;
+	margin-bottom: 8rpx;
+	font-weight: 500;
+}
+
+.record-time,
+.record-quantity {
+	font-size: 24rpx;
+	color: #7f8c8d;
+	display: block;
+	margin-bottom: 4rpx;
+}
+
+.record-type {
+	padding: 8rpx 20rpx;
+	border-radius: 20rpx;
+	font-size: 24rpx;
+	color: #fff;
+	box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.record-type.take {
+	background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+}
+
+.record-type.use {
+	background: linear-gradient(135deg, #07c160 0%, #05a050 100%);
+}
+
+/* 空状态提示 */
+.empty-tip {
+	text-align: center;
+	color: #95a5a6;
+	font-size: 28rpx;
+	padding: 60rpx 0;
+	background: #fff;
+	border-radius: 20rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.add-button {
+	position: fixed;
+	right: 40rpx;
+	bottom: 40rpx;
+	width: 100rpx;
+	height: 100rpx;
+	background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4rpx 20rpx rgba(82,196,26,0.2);
+	z-index: 9999;
+	border: none;
+	padding: 0;
+	margin: 0;
+}
+
+.add-icon {
+	color: #fff !important;
+	font-size: 70rpx !important;
+	font-weight: bold;
+	line-height: 1;
+	text-align: center;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}

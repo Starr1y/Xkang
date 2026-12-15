@@ -1,0 +1,72 @@
+<!--pages/medicine/index.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input"
+           placeholder="搜索药品名称"
+           value="{{searchKey}}"
+           bindinput="onSearchInput"
+           confirm-type="search"
+           bindconfirm="onSearch"/>
+    <text class="iconfont icon-search"></text>
+  </view>
+
+  <!-- 药品列表 -->
+  <scroll-view scroll-y class="medicine-list" wx:if="{{medicines.length > 0}}">
+    <view class="medicine-item" wx:for="{{medicines}}" wx:key="id" bindtap="showMedicineDetail" data-id="{{item.id}}">
+      <image class="medicine-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="medicine-info">
+        <text class="medicine-name">{{item.name}}</text>
+        <text class="medicine-spec">{{item.specification}}</text>
+        <view class="medicine-meta">
+          <text class="medicine-stock">库存: {{item.stock}}{{item.unit}}</text>
+          <text class="medicine-expiry" wx:if="{{item.expiryDate}}">有效期至: {{item.expiryDate}}</text>
+        </view>
+      </view>
+      <view class="medicine-status {{item.stock <= item.minStock ? 'low-stock' : ''}}">
+        <text class="status-text">{{item.stock <= item.minStock ? '库存不足' : '库存正常'}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{medicines.length === 0}}">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无药品</text>
+    <button class="add-btn" bindtap="addMedicine">添加药品</button>
+  </view>
+
+  <!-- 添加药品按钮 -->
+  <view class="add-button" wx:if="{{medicines.length > 0}}" bindtap="addMedicine">
+    <text class="iconfont icon-add"></text>
+  </view>
+
+
+
+  <!-- 药品详情弹窗 -->
+  <view class="medicine-modal" wx:if="{{showDetail}}">
+    <view class="modal-mask" bindtap="hideMedicineDetail"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">药品详情</text>
+        <text class="modal-close" bindtap="hideMedicineDetail">×</text>
+      </view>
+      <view class="modal-body">
+        <image class="detail-image" src="{{currentMedicine.image}}" mode="aspectFill"></image>
+        <view class="detail-info">
+          <text class="detail-name">{{currentMedicine.name}}</text>
+          <text class="detail-stock">库存：{{currentMedicine.stock}}{{currentMedicine.unit}}</text>
+          <text class="detail-expiry">有效期至：{{currentMedicine.expiryDate}}</text>
+          <text class="detail-usage">用法用量：{{currentMedicine.usage}}</text>
+          <text class="detail-description">药品说明：{{currentMedicine.description}}</text>
+          <text class="detail-taking-date">服用日期：{{currentMedicine.takingDate}}</text>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn edit" bindtap="editMedicine">编辑</button>
+        <button class="modal-btn delete" bindtap="deleteMedicine">删除</button>
+      </view>
+    </view>
+  </view>
+
+</view>

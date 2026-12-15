@@ -1,0 +1,65 @@
+<view class="container">
+	<!-- 药品列表 -->
+	<view class="medicine-list" wx:if="{{medicines.length > 0}}">
+		<view class="list-title">我的药品</view>
+		<view class="medicine-grid">
+			<view class="medicine-card" wx:for="{{medicines}}" wx:key="id">
+				<view class="medicine-header">
+					<text class="medicine-name">{{item.medicineName}}</text>
+					<view class="stock-badge">
+						<text class="stock-number">{{item.quantity !== undefined ? item.quantity : 0}}</text>
+						<text class="stock-unit">{{item.unit || '片'}}</text>
+					</view>
+				</view>
+				<view class="medicine-details">
+					<text class="medicine-spec" wx:if="{{item.spec}}">{{item.spec}}</text>
+					<text class="medicine-expiry" wx:if="{{item.expiryDate}}">有效期: {{item.expiryDate}}</text>
+				</view>
+				<view class="medicine-actions" style="display:flex;justify-content:space-between;align-items:center;gap:0;">
+					<button class="square-btn add" bindtap="addMedicine" data-box="{{item.box}}">
+						<text class="btn-icon">➕</text>
+						<text class="btn-text">加药</text>
+					</button>
+					<button class="square-btn use" bindtap="useMedicine" data-box="{{item.box}}" disabled="{{item.quantity <= 0}}">
+						<text class="btn-icon">💊</text>
+						<text class="btn-text">用药</text>
+					</button>
+				</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 用药记录 -->
+	<view class="record-list" wx:if="{{medicineRecords.length > 0}}">
+		<view class="list-header">
+			<text class="list-title">最近记录</text>
+			<button class="square-btn clear" bindtap="clearMedicineRecords">
+				<text class="btn-icon">🗑️</text>
+				<text class="btn-text">清除</text>
+			</button>
+		</view>
+		<view class="record-item" wx:for="{{medicineRecords}}" wx:key="id" wx:if="{{index < 5}}">
+			<view class="record-info">
+				<text class="medicine-name">{{item.medicineName}}</text>
+				<text class="record-time">{{item.type === 'add' ? '加药' : '用药'}} - {{item.time}}</text>
+			</view>
+			<view class="record-actions">
+				<view class="record-type {{item.type}}">
+					<text wx:if="{{item.type === 'add'}}" style="color:#222;">加药</text>
+					<text wx:elif="{{item.type === 'use'}}">用药</text>
+				</view>
+				<button class="square-btn delete" bindtap="deleteRecord" data-index="{{index}}">
+					<text class="btn-icon">🗑️</text>
+					<text class="btn-text">删除</text>
+				</button>
+			</view>
+		</view>
+	</view>
+
+	<!-- 空状态提示 -->
+	<view class="empty-tip" wx:if="{{medicines.length === 0}}">
+		<view class="empty-icon">💊</view>
+		<text class="empty-text">暂无药品记录</text>
+		<text class="empty-subtext">请先添加药品</text>
+	</view>
+</view>
